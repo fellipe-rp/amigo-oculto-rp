@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>redeparcerias. • Pessoas & Cultura 2026 — Amigo Oculto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografia Oficial do Brandbook 2025: Outfit (geométrica para títulos) + Figtree (textos corridos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Figtree', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        rp: {
+                            blue: '#1A61E7',
+                            navy: '#031442',
+                            deep: '#002C99',
+                            sky: '#DDE7FB',
+                            yellow: '#F0C923',
+                            cream: '#FFF5CC',
+                            purple: '#7B29CC',
+                            green: '#45BD57',
+                            light: '#F4F4F4',
+                            ink: '#0D0D0D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================
+           BASE E VARIÁVEIS VISUAIS BRANDBOOK 2025
+           ========================================== */
+        body {
+            background-color: #F4F4F4;
+            color: #0D0D0D;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .rp-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(26, 97, 231, 0.14);
+            box-shadow: 0 24px 50px -16px rgba(3, 20, 66, 0.14);
+        }
+
+        /* ==========================================
+           KEYFRAMES COMPLETOS DE ANIMAÇÃO
+           ========================================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(2deg); }
+        }
+        .animate-float-slow {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 7.5s ease-in-out 1.8s infinite;
+        }
+        .animate-float-reverse {
+            animation: float 6.8s ease-in-out 0.9s infinite reverse;
+        }
+
+        @keyframes drawStroke {
+            0% { stroke-dashoffset: 320; opacity: 0.2; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+        .organic-underline path {
+            stroke-dasharray: 320;
+            stroke-dashoffset: 320;
+            animation: drawStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .organic-underline path:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.72) translateY(14px); }
+            65% { opacity: 1; transform: scale(1.06) translateY(-3px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 10px 26px -4px rgba(26, 97, 231, 0.45), 0 0 0 0 rgba(26, 97, 231, 0.35);
+            }
+            50% {
+                box-shadow: 0 16px 34px -2px rgba(26, 97, 231, 0.68), 0 0 0 10px rgba(26, 97, 231, 0);
+            }
+        }
+        .btn-pulse-glow {
+            animation: pulseGlow 2.3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmer 2.6s infinite ease-in-out;
+        }
+
+        /* Caminhão na estrada */
+        @keyframes truckDrive {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(-2deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+            75% { transform: translateY(-2.5px) rotate(2deg); }
+        }
+        .truck-bounce {
+            animation: truckDrive 0.75s infinite ease-in-out;
+        }
+
+        @keyframes roadDash {
+            0% { background-position: 0 0; }
+            100% { background-position: -32px 0; }
+        }
+        .road-dashes {
+            background-image: linear-gradient(90deg, #1A61E7 55%, transparent 55%);
+            background-size: 16px 3px;
+            animation: roadDash 0.7s linear infinite;
+        }
+
+        /* Entrada escalonada da timeline */
+        @keyframes slideUpStagger {
+            0% { opacity: 0; transform: translateX(-14px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .timeline-item {
+            opacity: 0;
+        }
+        .timeline-active .timeline-item:nth-child(1) { animation: slideUpStagger 0.45s ease forwards 0.08s; }
+        .timeline-active .timeline-item:nth-child(2) { animation: slideUpStagger 0.45s ease forwards 0.18s; }
+        .timeline-active .timeline-item:nth-child(3) { animation: slideUpStagger 0.45s ease forwards 0.28s; }
+
+        /* Caixa Misteriosa 3D Interativa */
+        @keyframes giftHoverFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            35% { transform: translateY(-10px) rotate(-1.5deg) scale(1.02); }
+            70% { transform: translateY(-6px) rotate(1.5deg) scale(1.01); }
+        }
+        .gift-float {
+            animation: giftHoverFloat 2.6s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg) scale(1.03); }
+            15% { transform: rotate(-10deg) scale(1.08); }
+            30% { transform: rotate(10deg) scale(1.08); }
+            45% { transform: rotate(-8deg) scale(1.06); }
+            60% { transform: rotate(8deg) scale(1.06); }
+            75% { transform: rotate(-4deg) scale(1.04); }
+            90% { transform: rotate(4deg) scale(1.03); }
+            100% { transform: rotate(0deg) scale(1.03); }
+        }
+        .gift-shake {
+            animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes starSpin {
+            0% { transform: rotate(0deg) scale(0.85); opacity: 0.7; }
+            50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+            100% { transform: rotate(360deg) scale(0.85); opacity: 0.7; }
+        }
+        .sparkle-spin {
+            transform-origin: center;
+            animation: starSpin 2.2s linear infinite;
+        }
+
+        @keyframes lidFlyOff {
+            0% { transform: translateY(-20px) rotate(-14deg); opacity: 1; }
+            100% { transform: translateY(-150px) rotate(-42deg) scale(0.8); opacity: 0; }
+        }
+        .lid-fly {
+            animation: lidFlyOff 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Transições suaves entre etapas */
+        .step-panel {
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .step-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+        }
+        .step-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Canvas de confetes em tela cheia */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rp-yellow selection:text-rp-navy flex flex-col justify-between relative">
+
+    <!-- Canvas de Confetes -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ==========================================
+         GRAFISMOS GEOMÉTRICOS FLUTUANTES (BRANDBOOK 2025)
+         ========================================== -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <div class="animate-float-slow hidden sm:block absolute -top-14 right-10 w-24 h-64 rounded-full bg-rp-blue/10"></div>
+        <div class="animate-float-delayed hidden sm:block absolute -top-6 right-40 w-16 h-48 rounded-full bg-rp-yellow/30"></div>
+        <div class="animate-float-reverse absolute top-1/3 -left-14 w-36 h-36 rounded-full bg-rp-purple/10"></div>
+        <div class="animate-float-slow hidden md:block absolute -bottom-16 left-16 w-24 h-56 rounded-full bg-rp-green/15"></div>
+        <div class="animate-float-delayed absolute -bottom-20 -right-16 w-72 h-72 rounded-full bg-rp-sky/75"></div>
+    </div>
+
+    <!-- ==========================================
+         CABEÇALHO OFICIAL REDEPARCERIAS.
+         ========================================== -->
+    <header class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <!-- Logotipo Oficial: 'rede' leve + 'parcerias' bold + ponto amarelo #F0C923 -->
+            <a href="#" onclick="resetExperience(); return false;" class="inline-flex items-baseline font-display text-2xl sm:text-[28px] tracking-tight select-none group" aria-label="redeparcerias.">
+                <span class="font-light text-rp-blue">rede</span><span class="font-extrabold text-rp-blue">parcerias</span><span class="inline-block w-2.5 h-2.5 rounded-full bg-rp-yellow ml-0.5 mb-0.5 transition-transform group-hover:scale-125"></span>
+            </a>
+            <span class="hidden sm:inline-flex items-center px-3.5 py-1 rounded-full bg-rp-sky text-rp-deep font-bold text-xs">
+                Pessoas &amp; Cultura 2026
+            </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <span class="sm:hidden inline-flex items-center px-3 py-1 rounded-full bg-rp-sky text-rp-deep font-bold text-[11px]">
+                Pessoas &amp; Cultura 2026
+            </span>
+            <button id="sound-toggle" type="button" onclick="toggleSound()" class="bg-white hover:bg-rp-sky/70 border border-rp-blue/20 transition px-3.5 py-2 rounded-full text-xs font-bold text-rp-navy flex items-center gap-1.5 shadow-sm cursor-pointer" title="Ligar ou desligar efeitos sonoros">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label">Som ligado</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         ÁREA PRINCIPAL (3 ETAPAS ANIMADAS — DIRETO PARA O FERNANDO)
+         ========================================== -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 py-4 sm:py-6">
+        <div class="w-full max-w-3xl">
+
+            <!-- ==========================================
+                 ETAPA 1 — CENTRAL DE LOGÍSTICA & ALERTA AMAZON
+                 ========================================== -->
+            <section id="step-1" class="step-panel step-visible rp-card rounded-[28px] p-6 sm:p-10 relative overflow-hidden">
+                <!-- Cabeçalho com identificação do Fernando Gabriel + Selo -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rp-sky text-rp-deep text-xs font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rp-blue animate-ping"></span>
+                        <span>CENTRAL DE LOGÍSTICA • AMIGO OCULTO</span>
+                    </span>
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-rp-cream border border-rp-yellow text-rp-navy text-xs font-bold">
+                        Destinatário: Fernando Gabriel
+                    </span>
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-rp-navy leading-tight mb-4">
+                    Um pacote misterioso está a caminho,
+                    <span class="relative inline-block text-rp-blue">
+                        Fernando Gabriel!
+                        <svg class="organic-underline absolute -bottom-1.5 left-0 w-full h-3.5 overflow-visible pointer-events-none" viewBox="0 0 240 14" fill="none" preserveAspectRatio="none">
+                            <path d="M3 9.5C60 4 165 3.5 237 8.5" stroke="#F0C923" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M18 12.5C82 8.5 168 8.2 222 11.5" stroke="#F0C923" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </h1>
+
+                <!-- Card Divertido de Alerta de Logística -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-rp-cream/85 border border-rp-yellow flex items-start gap-3.5 mb-6">
+                    <span class="text-2xl sm:text-3xl shrink-0">📦</span>
+                    <p class="text-rp-navy text-sm sm:text-base font-medium leading-relaxed">
+                        <strong>Aviso da Central:</strong> Presente sumiu com a Amazon mas você receberá esse presente em breve! Enquanto ele não chega na sua porta, você já pode abrir sua caixa digital na call.
+                    </p>
+                </div>
+
+                <!-- Painel de Status + Barra de Progresso com Caminhão SVG -->
+                <div class="bg-rp-light border border-rp-blue/15 rounded-3xl p-5 sm:p-6 mb-7">
+                    <!-- Metadados do Envio -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-5 mb-5 border-b border-slate-200 text-xs">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/70">
+                            <span class="block text-slate-400 font-semibold">Destinatário</span>
+                            <span class="font-display font-extrabold text-rp-navy text-sm">Fernando Gabriel</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/70">
+                            <span class="block text-slate-400 font-semibold">Transportadora</span>
+                            <span class="font-display font-extrabold text-rp-blue text-sm">Logística Amazon</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200/70">
+                            <span class="block text-slate-400 font-semibold">Status Atual</span>
+                            <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-rp-yellow/40 text-rp-navy font-extrabold text-[11px]">REENVIO EM ANDAMENTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progresso com Caminhão SVG -->
+                    <div class="mb-7 pt-2">
+                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-3">
+                            <span>Presente escolhido</span>
+                            <span class="inline-flex items-center gap-1.5 text-rp-blue">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rp-blue opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rp-blue"></span>
+                                </span>
+                                Em busca &amp; reenvio
+                            </span>
+                            <span>Sua casa</span>
+                        </div>
+
+                        <div class="relative h-4 bg-white rounded-full border border-slate-200 flex items-center px-0.5">
+                            <!-- Trecho percorrido (68%) -->
+                            <div class="h-2.5 w-[68%] bg-gradient-to-r from-rp-blue via-rp-purple to-rp-blue rounded-full relative">
+                                <!-- Caminhãozinho SVG animado -->
+                                <div class="absolute -right-5 -top-7 truck-bounce drop-shadow-md" title="A caminho do Fernando Gabriel">
+                                    <svg class="w-11 h-8" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Baú do caminhão Azul RP -->
+                                        <rect x="4" y="8" width="36" height="24" rx="5" fill="#1A61E7"/>
+                                        <!-- Faixa Amarela RP -->
+                                        <rect x="4" y="18" width="36" height="4" fill="#F0C923"/>
+                                        <!-- Cabine -->
+                                        <path d="M40 14H51C53.5 14 55.5 15.5 56.5 18L59 24V30C59 31.1 58.1 32 57 32H40V14Z" fill="#031442"/>
+                                        <!-- Janela -->
+                                        <path d="M43 17H50.5L53.5 23H43V17Z" fill="#DDE7FB"/>
+                                        <!-- Rodas -->
+                                        <circle cx="16" cy="33" r="5.5" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2"/>
+                                        <circle cx="49" cy="33" r="5.5" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <!-- Estrada tracejada restante -->
+                            <div class="h-0.5 w-[32%] road-dashes opacity-80"></div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Vertical Escalonada -->
+                    <div id="tracking-timeline" class="timeline-active relative pl-6 border-l-2 border-rp-blue/25 space-y-4">
+                        <!-- Evento 1 -->
+                        <div class="timeline-item relative bg-white p-3.5 rounded-2xl border-2 border-rp-blue/30 shadow-sm">
+                            <span class="absolute -left-[31px] top-4 flex h-4 w-4">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rp-blue opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-4 w-4 bg-rp-blue border-2 border-white"></span>
+                            </span>
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="font-display font-extrabold text-sm text-rp-blue">Ocorrência na rota Amazon</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rp-sky text-rp-deep">Em resolução</span>
+                            </div>
+                            <p class="text-xs text-slate-600">Presente sumiu com a Amazon mas você receberá esse presente em breve!</p>
+                        </div>
+
+                        <!-- Evento 2 -->
+                        <div class="timeline-item relative bg-white/85 p-3.5 rounded-2xl border border-slate-200/80">
+                            <span class="absolute -left-[29px] top-4 w-3 h-3 rounded-full bg-rp-green border-2 border-white"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="font-bold text-xs sm:text-sm text-rp-navy">Unboxing Digital Liberado</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Hoje • Ao vivo</span>
+                            </div>
+                            <p class="text-xs text-slate-600">Prévia exclusiva liberada para o Fernando Gabriel abrir na call do time.</p>
+                        </div>
+
+                        <!-- Evento 3 -->
+                        <div class="timeline-item relative bg-white/85 p-3.5 rounded-2xl border border-slate-200/80">
+                            <span class="absolute -left-[29px] top-4 w-3 h-3 rounded-full bg-rp-green border-2 border-white"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                <span class="font-bold text-xs sm:text-sm text-rp-navy">Presente selecionado com carinho</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Confirmado</span>
+                            </div>
+                            <p class="text-xs text-slate-600">Escolha feita sob medida para o Amigo Oculto Rede Parcerias.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Shimmer para Unboxing Digital -->
+                <div class="flex justify-end">
+                    <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto btn-pulse-glow btn-shimmer bg-rp-blue hover:bg-rp-deep text-white font-extrabold text-sm sm:text-base pl-7 pr-3.5 py-3.5 rounded-full transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer inline-flex items-center justify-center gap-3">
+                        <span>Fazer Unboxing Digital Agora ✨</span>
+                        <span class="w-8 h-8 rounded-full bg-rp-yellow text-rp-navy font-extrabold flex items-center justify-center text-base">
+                            →
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ==========================================
+                 ETAPA 2 — CAIXA MISTERIOSA INTERATIVA (3 CLIQUES)
+                 ========================================== -->
+            <section id="step-2" class="step-panel step-hidden rp-card rounded-[28px] p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rp-purple/10 text-rp-purple text-xs font-bold mb-4">
+                    <span>🎁 UNBOXING INTERATIVO • 3 CLIQUES PARA ABRIR</span>
+                </div>
+
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-rp-navy mb-2">
+                    Toque na caixa para abrir!
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-5">
+                    Dê <strong class="text-rp-blue">3 cliques</strong> na sua caixa especial do <strong>redeparcerias.</strong> para rasgar o laço e descobrir o que tem dentro.
+                </p>
+
+                <!-- Barra de Energia / Abertura + Contador -->
+                <div class="max-w-xs mx-auto mb-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-rp-navy mb-1.5">
+                        <span>Energia de abertura</span>
+                        <span id="click-counter-badge" class="px-2.5 py-0.5 rounded-full bg-rp-sky text-rp-blue">0 / 3 cliques</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                        <div id="energy-bar-fill" class="h-full w-0 bg-gradient-to-r from-rp-yellow via-rp-purple to-rp-green rounded-full transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Caixa de Presente 3D Estilizada em SVG -->
+                <div class="relative flex flex-col items-center justify-center my-2">
+                    <div id="box-aura" class="absolute w-60 h-60 rounded-full bg-rp-sky/75 transition-all duration-500 pointer-events-none"></div>
+
+                    <button id="mystery-box-btn" type="button" onclick="handleBoxClick()" class="relative focus:outline-none cursor-pointer p-4 rounded-full transition-transform active:scale-95" aria-label="Clicar na caixa de presente">
+                        <div id="gift-wrapper" class="gift-float">
+                            <svg id="gift-svg" class="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-2xl overflow-visible" viewBox="0 0 260 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sombra 3D no chão -->
+                                <ellipse cx="130" cy="226" rx="82" ry="12" fill="rgba(3, 20, 66, 0.16)"/>
+
+                                <!-- Feixe de luz dourada que surge no clique 2 -->
+                                <polygon id="inner-light" points="58,102 202,102 238,12 22,12" fill="url(#goldBeam)" opacity="0" class="transition-opacity duration-500"/>
+
+                                <!-- Estrelas/faíscas girando -->
+                                <g id="box-sparkles" opacity="0" class="transition-opacity duration-300">
+                                    <path class="sparkle-spin" style="transform-origin: 48px 46px;" d="M48 34L51 43L60 46L51 49L48 58L45 49L36 46L45 43L48 34Z" fill="#F0C923"/>
+                                    <path class="sparkle-spin" style="transform-origin: 212px 42px;" d="M212 30L215 39L224 42L215 45L212 54L209 45L200 42L209 39L212 30Z" fill="#7B29CC"/>
+                                    <path class="sparkle-spin" style="transform-origin: 130px 24px;" d="M130 12L133 21L142 24L133 27L130 36L127 27L118 24L127 21L130 12Z" fill="#45BD57"/>
+                                </g>
+
+                                <!-- Face 3D lateral direita -->
+                                <path d="M196 102L212 92V200L196 214V102Z" fill="#002C99"/>
+                                <!-- Corpo Frontal da Caixa em Azul Principal (#1A61E7) -->
+                                <rect x="48" y="102" width="148" height="112" rx="18" fill="#1A61E7"/>
+                                <rect x="52" y="106" width="10" height="104" rx="5" fill="#427FEB" opacity="0.5"/>
+                                <rect x="48" y="102" width="148" height="14" fill="#031442" opacity="0.32"/>
+
+                                <!-- Grafismos RP na caixa -->
+                                <circle cx="74" cy="184" r="10" fill="#7B29CC"/>
+                                <rect x="160" y="176" width="22" height="11" rx="5.5" fill="#45BD57"/>
+
+                                <!-- Fita Vertical Amarela (#F0C923) -->
+                                <rect x="108" y="102" width="28" height="112" fill="#F0C923"/>
+                                <rect x="120" y="102" width="4" height="112" fill="#FFF5CC" opacity="0.55"/>
+
+                                <!-- Grupo da Tampa 3D + Laço -->
+                                <g id="gift-lid" class="transition-transform duration-500 ease-out" style="transform-origin: 48px 102px;">
+                                    <path d="M206 72L220 64V92L206 102V72Z" fill="#031442"/>
+                                    <rect x="38" y="72" width="168" height="32" rx="12" fill="#002C99"/>
+                                    <rect x="108" y="72" width="28" height="32" fill="#F0C923"/>
+
+                                    <g id="gift-bow" class="transition-transform duration-500" style="transform-origin: 122px 68px;">
+                                        <path d="M120 72C120 72 70 72 64 46C58 20 96 16 120 66" fill="#F0C923" stroke="#FFF5CC" stroke-width="2.5"/>
+                                        <path d="M124 72C124 72 174 72 180 46C186 20 148 16 124 66" fill="#F0C923" stroke="#FFF5CC" stroke-width="2.5"/>
+                                        <rect x="110" y="55" width="24" height="19" rx="8" fill="#EB7C21" stroke="#FFF5CC" stroke-width="2"/>
+                                    </g>
+                                </g>
+
+                                <!-- Etiqueta Pill "FERNANDO" -->
+                                <g transform="rotate(-9 180 128)">
+                                    <line x1="156" y1="104" x2="174" y2="120" stroke="#F0C923" stroke-width="2.5"/>
+                                    <rect x="154" y="116" width="76" height="28" rx="14" fill="#FFF5CC" stroke="#F0C923" stroke-width="2.5"/>
+                                    <text x="192" y="134" text-anchor="middle" fill="#031442" font-size="9.5" font-weight="800" font-family="Outfit, sans-serif">FERNANDO</text>
+                                </g>
+
+                                <defs>
+                                    <linearGradient id="goldBeam" x1="130" y1="102" x2="130" y2="12" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#F0C923" stop-opacity="0.85"/>
+                                        <stop offset="1" stop-color="#F0C923" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- Mensagem Interativa de Feedback -->
+                    <div id="box-feedback" class="mt-3 min-h-[56px] flex items-center justify-center px-2">
+                        <span class="px-5 py-2.5 rounded-full bg-rp-light border border-rp-blue/20 text-sm text-rp-navy font-bold">
+                            👆 Clique na caixa para começar!
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==========================================
+                 ETAPA 3 — GRANDE REVELAÇÃO DO PRESENTE
+                 ========================================== -->
+            <section id="step-3" class="step-panel step-hidden rp-card rounded-[28px] p-6 sm:p-9 relative overflow-hidden">
+                <!-- Cabeçalho Celebrativo -->
+                <div class="text-center mb-7">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rp-green/15 text-rp-navy text-xs font-extrabold mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rp-green animate-ping"></span>
+                        <span>UNBOXING CONCLUÍDO • SEU PRESENTE REVELADO!</span>
+                    </div>
+
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-rp-navy leading-tight">
+                        <span class="relative inline-block">
+                            Parabéns, Fernando Gabriel! 🎉
+                            <svg class="organic-underline absolute -bottom-1.5 left-0 w-full h-3.5 overflow-visible pointer-events-none" viewBox="0 0 280 14" fill="none" preserveAspectRatio="none">
+                                <path d="M3 9C80 3.5 198 3.5 277 9" stroke="#F0C923" stroke-width="5.5" stroke-linecap="round"/>
+                                <path d="M22 12.2C96 8.5 192 8.2 258 11.5" stroke="#F0C923" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h2>
+
+                    <p class="text-slate-600 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+                        Dá uma olhada no que está a caminho para você:
+                    </p>
+                </div>
+
+                <!-- Card Único Centralizado com a Imagem Real do Presente -->
+                <div class="max-w-lg mx-auto mb-7">
+                    <div class="bg-rp-light border border-rp-blue/15 hover:border-rp-blue transition rounded-3xl p-5 sm:p-6">
+                        <div class="w-full h-72 sm:h-80 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center mb-5 overflow-hidden relative shadow-sm">
+                            <img id="img-presente-fernando"
+                                 src="https://i.imgur.com/qs8qDJr.jpeg"
+                                 alt="Kit Camisetas Esportivas Sandrini"
+                                 class="w-full h-full object-contain p-3">
+                        </div>
+
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-rp-yellow/45 text-rp-navy text-xs font-extrabold">
+                            Presente Especial • Amigo Oculto
+                        </span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-rp-navy mt-2.5">
+                            Kit 4 Camisetas Dry Fit Sandrini
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Combo completo nas cores grafite, azul marinho e preto — leveza, conforto e estilo para o treino e o dia a dia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card de Aviso / Recado sobre a Entrega -->
+                <div class="rounded-3xl bg-rp-blue text-white p-6 sm:p-7 relative overflow-hidden shadow-lg">
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+                    <div class="absolute right-24 -top-10 w-24 h-24 rounded-full bg-rp-yellow/25 pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row items-start gap-4">
+                        <div class="w-14 h-14 rounded-full bg-rp-yellow text-rp-navy flex items-center justify-center text-2xl shrink-0 shadow-md">
+                            📦
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-rp-yellow">
+                                Status da Entrega • Amazon
+                            </span>
+                            <h4 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5 mb-2.5">
+                                Já já chega nas suas mãos!
+                            </h4>
+                            <div class="p-4 rounded-2xl bg-rp-navy/60 border border-white/15 text-white/95 text-sm sm:text-base leading-relaxed font-medium">
+                                "Presente sumiu com a amazon mas você receberá esse presente em breve!"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Status e Ações Discretas -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                    <span>🎁 Destinatário: <strong class="text-rp-navy">Fernando Gabriel</strong> • <strong class="text-rp-blue">Pessoas &amp; Cultura 2026</strong></span>
+                    <div class="flex items-center gap-3 font-semibold">
+                        <button type="button" onclick="burstConfetti()" class="text-rp-blue hover:underline cursor-pointer">
+                            🎉 Mais confetes
+                        </button>
+                        <span>•</span>
+                        <button type="button" onclick="resetExperience()" class="text-slate-500 hover:text-rp-navy transition cursor-pointer">
+                            ↺ Reiniciar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         RODAPÉ OFICIAL REDEPARCERIAS.
+         ========================================== -->
+    <footer class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-baseline font-display text-base tracking-tight">
+                <span class="font-light text-rp-blue">rede</span><span class="font-extrabold text-rp-blue">parcerias</span><span class="inline-block w-1.5 h-1.5 rounded-full bg-rp-yellow ml-0.5"></span>
+            </span>
+            <span>•</span>
+            <span class="font-bold text-rp-navy">Conecte. Engaje. Fidelize.</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span>Pessoas &amp; Cultura 2026</span>
+            <button type="button" onclick="resetExperience()" class="text-rp-blue font-bold hover:underline cursor-pointer">
+                Replay ↻
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // SISTEMA DE SOM SINTETIZADO (WEB AUDIO API)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Som ligado';
+                playPopSound(520);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Som mudo';
+            }
+        }
+
+        function playPopSound(freq = 440) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.45, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.17);
+            } catch (e) {}
+        }
+
+        function playBoxShakeSound(clickNum) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                const baseFreq = clickNum === 1 ? 260 : 360;
+                osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.6, ctx.currentTime + 0.22);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        function playCelebrationChord() {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                try {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const start = ctx.currentTime + idx * 0.075;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.16, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.56);
+                } catch (e) {}
+            });
+        }
+
+        // ==========================================
+        // NAVEGAÇÃO ENTRE ETAPAS (1, 2, 3)
+        // ==========================================
+        function goToStep(stepNumber) {
+            playPopSound(480 + stepNumber * 60);
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if (!el) continue;
+                if (i === stepNumber) {
+                    el.classList.remove('step-hidden');
+                    el.classList.add('step-visible');
+                } else {
+                    el.classList.remove('step-visible');
+                    el.classList.add('step-hidden');
+                }
+            }
+
+            if (stepNumber === 1) {
+                const timeline = document.getElementById('tracking-timeline');
+                if (timeline) {
+                    timeline.classList.remove('timeline-active');
+                    void timeline.offsetWidth;
+                    timeline.classList.add('timeline-active');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // ETAPA 2 — CAIXA MISTERIOSA INTERATIVA (3 CLIQUES)
+        // ==========================================
+        let boxClicks = 0;
+        let boxOpening = false;
+
+        function handleBoxClick() {
+            if (boxOpening) return;
+            boxClicks++;
+
+            const wrapper = document.getElementById('gift-wrapper');
+            const lid = document.getElementById('gift-lid');
+            const bow = document.getElementById('gift-bow');
+            const innerLight = document.getElementById('inner-light');
+            const sparkles = document.getElementById('box-sparkles');
+            const aura = document.getElementById('box-aura');
+            const badge = document.getElementById('click-counter-badge');
+            const bar = document.getElementById('energy-bar-fill');
+            const feedback = document.getElementById('box-feedback');
+
+            if (boxClicks === 1) {
+                playBoxShakeSound(1);
+                if (badge) badge.textContent = '1 / 3 cliques';
+                if (bar) bar.style.width = '33%';
+                if (aura) aura.classList.add('scale-110', 'bg-rp-yellow/35');
+                if (bow) bow.style.transform = 'rotate(-10deg) translateY(-4px)';
+
+                if (wrapper) {
+                    wrapper.classList.remove('gift-float', 'gift-shake');
+                    void wrapper.offsetWidth;
+                    wrapper.classList.add('gift-shake');
+                }
+                if (feedback) {
+                    feedback.innerHTML = `<span class="px-5 py-2.5 rounded-full bg-rp-cream border border-rp-yellow text-sm text-rp-navy font-bold animate-pop-in">🎀 O laço afrouxou! Dê mais 2 cliques...</span>`;
+                }
+            } else if (boxClicks === 2) {
+                playBoxShakeSound(2);
+                if (badge) badge.textContent = '2 / 3 cliques';
+                if (bar) bar.style.width = '68%';
+                if (aura) aura.classList.add('scale-125', 'bg-rp-purple/25');
+                if (lid) lid.style.transform = 'translateY(-18px) rotate(-12deg)';
+                if (innerLight) innerLight.setAttribute('opacity', '1');
+                if (sparkles) sparkles.setAttribute('opacity', '1');
+
+                if (wrapper) {
+                    wrapper.classList.remove('gift-shake');
+                    void wrapper.offsetWidth;
+                    wrapper.classList.add('gift-shake');
+                }
+                if (feedback) {
+                    feedback.innerHTML = `<span class="px-5 py-2.5 rounded-full bg-rp-purple/15 border border-rp-purple/30 text-sm text-rp-purple font-extrabold animate-pop-in">✨ Tá saindo luz de dentro! Só mais 1 clique!</span>`;
+                }
+            } else if (boxClicks >= 3) {
+                boxOpening = true;
+                playCelebrationChord();
+                if (badge) badge.textContent = '3 / 3 cliques • Aberta!';
+                if (bar) bar.style.width = '100%';
+                if (lid) lid.classList.add('lid-fly');
+                if (feedback) {
+                    feedback.innerHTML = `<span class="px-5 py-2.5 rounded-full bg-rp-green/20 border border-rp-green text-sm text-rp-navy font-extrabold animate-pop-in">🎉 Abrindo seu presente...</span>`;
+                }
+
+                burstConfetti(110);
+                setTimeout(() => {
+                    goToStep(3);
+                    burstConfetti(90);
+                }, 650);
+            }
+        }
+
+        // ==========================================
+        // CONFETES EM FORMA DE PÍLULA (BRANDBOOK RP)
+        // ==========================================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+        let confettiParticles = [];
+        let animFrameId = null;
+
+        function resizeConfettiCanvas() {
+            if (!confettiCanvas) return;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function burstConfetti(count = 80) {
+            if (!cCtx) return;
+            const colors = ['#1A61E7', '#F0C923', '#7B29CC', '#45BD57', '#EB7C21'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+                    y: confettiCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    w: 8 + Math.random() * 8,
+                    h: 5 + Math.random() * 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    angle: Math.random() * Math.PI * 2,
+                    vAngle: (Math.random() - 0.5) * 0.25,
+                    alpha: 1
+                });
+            }
+            if (!animFrameId) {
+                renderConfetti();
+            }
+        }
+
+        function renderConfetti() {
+            if (!cCtx) return;
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.36;
+                p.vx *= 0.99;
+                p.angle += p.vAngle;
+                if (p.y > confettiCanvas.height * 0.85) {
+                    p.alpha -= 0.025;
+                }
+
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate(p.angle);
+                cCtx.fillStyle = p.color;
+                cCtx.beginPath();
+                if (cCtx.roundRect) {
+                    cCtx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, p.h / 2);
+                } else {
+                    cCtx.rect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                cCtx.fill();
+                cCtx.restore();
+            });
+
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 40);
+
+            if (confettiParticles.length > 0) {
+                animFrameId = requestAnimationFrame(renderConfetti);
+            } else {
+                animFrameId = null;
+            }
+        }
+
+        // ==========================================
+        // REINICIAR EXPERIÊNCIA (REPLAY)
+        // ==========================================
+        function resetExperience() {
+            boxClicks = 0;
+            boxOpening = false;
+            const wrapper = document.getElementById('gift-wrapper');
+            const lid = document.getElementById('gift-lid');
+            const bow = document.getElementById('gift-bow');
+            const innerLight = document.getElementById('inner-light');
+            const sparkles = document.getElementById('box-sparkles');
+            const aura = document.getElementById('box-aura');
+            const badge = document.getElementById('click-counter-badge');
+            const bar = document.getElementById('energy-bar-fill');
+            const feedback = document.getElementById('box-feedback');
+
+            if (wrapper) {
+                wrapper.classList.remove('gift-shake');
+                wrapper.classList.add('gift-float');
+            }
+            if (lid) {
+                lid.classList.remove('lid-fly');
+                lid.style.transform = '';
+            }
+            if (bow) bow.style.transform = '';
+            if (innerLight) innerLight.setAttribute('opacity', '0');
+            if (sparkles) sparkles.setAttribute('opacity', '0');
+            if (aura) aura.className = 'absolute w-60 h-60 rounded-full bg-rp-sky/75 transition-all duration-500 pointer-events-none';
+            if (badge) badge.textContent = '0 / 3 cliques';
+            if (bar) bar.style.width = '0%';
+            if (feedback) {
+                feedback.innerHTML = `<span class="px-5 py-2.5 rounded-full bg-rp-light border border-rp-blue/20 text-sm text-rp-navy font-bold">👆 Clique na caixa para começar!</span>`;
+            }
+
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
